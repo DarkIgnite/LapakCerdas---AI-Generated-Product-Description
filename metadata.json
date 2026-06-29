@@ -1,0 +1,6 @@
+{
+  "name": "LapakCerdas",
+  "description": "Alat bantu AI untuk UMKM pengrajin lokal Indonesia agar bisa mempromosikan produk mereka secara profesional hanya dari satu foto.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
