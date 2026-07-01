@@ -16,6 +16,7 @@ interface PromoPosterGeneratorProps {
   productType: string;
   priceRange: string;
   material: string;
+  isDarkMode?: boolean;
 }
 
 type PosterTheme = "luxury_gold" | "eco_green" | "festive_red" | "modern_cream";
@@ -24,7 +25,8 @@ export default function PromoPosterGenerator({
   imageSrc, 
   productType, 
   priceRange,
-  material
+  material,
+  isDarkMode = false
 }: PromoPosterGeneratorProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [theme, setTheme] = useState<PosterTheme>("luxury_gold");
@@ -323,17 +325,21 @@ export default function PromoPosterGenerator({
   };
 
   return (
-    <div className="bg-white rounded-3xl border border-gray-100 p-6 shadow-sm space-y-6">
-      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b border-gray-100 pb-4">
+    <div className={`rounded-3xl border p-6 shadow-sm space-y-6 ${
+      isDarkMode ? "bg-[#161A23] border-gray-800/80" : "bg-white border-gray-100"
+    }`}>
+      <div className={`flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b pb-4 ${
+        isDarkMode ? "border-gray-800/60" : "border-gray-100"
+      }`}>
         <div>
           <span className="flex items-center gap-1 text-[10px] font-bold text-[#E8A020] uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             AI Media Flyer Kit
           </span>
-          <h3 className="text-base font-bold text-gray-900">
+          <h3 className={`text-base font-bold ${isDarkMode ? "text-white" : "text-gray-900"}`}>
             Generator Poster Promosi UMKM
           </h3>
-          <p className="text-xs text-gray-500 mt-0.5">
+          <p className={`text-xs mt-0.5 ${isDarkMode ? "text-gray-400" : "text-gray-500"}`}>
             Buat materi promosi siap pakai untuk WhatsApp, Instagram, dan Toko Online dalam hitungan detik.
           </p>
         </div>
@@ -342,7 +348,9 @@ export default function PromoPosterGenerator({
           <button
             type="button"
             onClick={() => setRenderTrigger(prev => prev + 1)}
-            className="p-2 text-gray-500 hover:text-[#1B6B3A] hover:bg-gray-100 rounded-xl transition-all cursor-pointer"
+            className={`p-2 rounded-xl transition-all cursor-pointer ${
+              isDarkMode ? "text-gray-400 hover:text-[#1B6B3A] hover:bg-gray-800/50" : "text-gray-500 hover:text-[#1B6B3A] hover:bg-gray-100"
+            }`}
             title="Muat Ulang Gambar"
           >
             <RefreshCw className="w-4 h-4" />
@@ -356,7 +364,9 @@ export default function PromoPosterGenerator({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Interactive Poster Canvas Preview */}
         <div className="lg:col-span-7 flex flex-col items-center justify-center space-y-3">
-          <div className="relative w-full max-w-[380px] aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-lg bg-[#FAF8F5]">
+          <div className={`relative w-full max-w-[380px] aspect-square rounded-2xl overflow-hidden border shadow-lg ${
+            isDarkMode ? "border-gray-800 bg-[#0A0F1D]/40" : "border-gray-100 bg-[#FAF8F5]"
+          }`}>
             <canvas 
               ref={canvasRef} 
               width={800} 
@@ -364,14 +374,18 @@ export default function PromoPosterGenerator({
               className="w-full h-full object-contain block"
             />
             {isLoadingImage && (
-              <div className="absolute inset-0 bg-white/80 flex flex-col items-center justify-center text-center gap-3">
+              <div className={`absolute inset-0 flex flex-col items-center justify-center text-center gap-3 ${
+                isDarkMode ? "bg-black/85" : "bg-white/80"
+              }`}>
                 <RefreshCw className="w-6 h-6 text-[#1B6B3A] animate-spin" />
-                <span className="text-xs font-bold text-gray-500">Mempersiapkan Kanvas Desain...</span>
+                <span className={`text-xs font-bold ${isDarkMode ? "text-gray-400" : "text-gray-500"}`}>Mempersiapkan Kanvas Desain...</span>
               </div>
             )}
           </div>
           
-          <span className="text-[10px] text-gray-400 text-center flex items-center gap-1">
+          <span className={`text-[10px] text-center flex items-center gap-1 ${
+            isDarkMode ? "text-gray-500" : "text-gray-400"
+          }`}>
             <Grid className="w-3.5 h-3.5" />
             Poster dirancang otomatis dengan ukuran standar instagram (1:1 Square)
           </span>
@@ -382,7 +396,9 @@ export default function PromoPosterGenerator({
           
           {/* Select Theme Panel */}
           <div className="space-y-2">
-            <label className="text-[10px] font-extrabold text-gray-400 uppercase tracking-wider block">
+            <label className={`text-[10px] font-extrabold uppercase tracking-wider block ${
+              isDarkMode ? "text-gray-500" : "text-gray-400"
+            }`}>
               Pilih Tema Desain
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -392,7 +408,9 @@ export default function PromoPosterGenerator({
                 className={`p-2.5 rounded-xl text-left border text-xs font-bold transition-all flex flex-col gap-1 cursor-pointer ${
                   theme === "luxury_gold"
                     ? "border-[#D4AF37] bg-[#0A0F1D] text-white shadow-sm"
-                    : "border-gray-200 hover:bg-gray-50 text-gray-700 bg-white"
+                    : isDarkMode
+                      ? "border-gray-800 hover:bg-gray-800/40 text-gray-300 bg-gray-900/40"
+                      : "border-gray-200 hover:bg-gray-50 text-gray-700 bg-white"
                 }`}
               >
                 <div className="flex gap-1">
@@ -408,7 +426,9 @@ export default function PromoPosterGenerator({
                 className={`p-2.5 rounded-xl text-left border text-xs font-bold transition-all flex flex-col gap-1 cursor-pointer ${
                   theme === "eco_green"
                     ? "border-[#1B6B3A] bg-[#1B6B3A]/5 text-[#12301B] shadow-sm"
-                    : "border-gray-200 hover:bg-gray-50 text-gray-700 bg-white"
+                    : isDarkMode
+                      ? "border-gray-800 hover:bg-gray-800/40 text-gray-300 bg-gray-900/40"
+                      : "border-gray-200 hover:bg-gray-50 text-gray-700 bg-white"
                 }`}
               >
                 <div className="flex gap-1">
@@ -424,7 +444,9 @@ export default function PromoPosterGenerator({
                 className={`p-2.5 rounded-xl text-left border text-xs font-bold transition-all flex flex-col gap-1 cursor-pointer ${
                   theme === "festive_red"
                     ? "border-[#9B2C2C] bg-[#FFF5F5] text-[#9B2C2C] shadow-sm"
-                    : "border-gray-200 hover:bg-gray-50 text-gray-700 bg-white"
+                    : isDarkMode
+                      ? "border-gray-800 hover:bg-gray-800/40 text-gray-300 bg-gray-900/40"
+                      : "border-gray-200 hover:bg-gray-50 text-gray-700 bg-white"
                 }`}
               >
                 <div className="flex gap-1">
@@ -440,7 +462,9 @@ export default function PromoPosterGenerator({
                 className={`p-2.5 rounded-xl text-left border text-xs font-bold transition-all flex flex-col gap-1 cursor-pointer ${
                   theme === "modern_cream"
                     ? "border-gray-400 bg-gray-50 text-gray-800 shadow-sm"
-                    : "border-gray-200 hover:bg-gray-50 text-gray-700 bg-white"
+                    : isDarkMode
+                      ? "border-gray-800 hover:bg-gray-800/40 text-gray-300 bg-gray-900/40"
+                      : "border-gray-200 hover:bg-gray-50 text-gray-700 bg-white"
                 }`}
               >
                 <div className="flex gap-1">
@@ -455,7 +479,9 @@ export default function PromoPosterGenerator({
           {/* Edit Inputs */}
           <div className="space-y-3 pt-1">
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
+              <label className={`text-[10px] font-bold uppercase tracking-wider block ${
+                isDarkMode ? "text-gray-500" : "text-gray-400"
+              }`}>
                 Judul Toko / Atas Poster
               </label>
               <input
@@ -463,13 +489,19 @@ export default function PromoPosterGenerator({
                 value={shopTitle}
                 onChange={(e) => setShopTitle(e.target.value)}
                 maxLength={45}
-                className="w-full text-xs font-medium border border-gray-200 rounded-xl px-3.5 py-2 text-gray-800 focus:outline-none focus:border-[#1B6B3A] transition-colors bg-gray-50/50"
+                className={`w-full text-xs font-medium border rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#1B6B3A] transition-colors ${
+                  isDarkMode 
+                    ? "border-gray-800 bg-gray-900/30 text-white focus:bg-gray-900/50" 
+                    : "border-gray-200 bg-gray-50/50 text-gray-800 focus:bg-white"
+                }`}
                 placeholder="cth: KARYA ARTISAN NUSANTARA"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
+              <label className={`text-[10px] font-bold uppercase tracking-wider block ${
+                isDarkMode ? "text-gray-500" : "text-gray-400"
+              }`}>
                 Nama Produk Di Poster
               </label>
               <input
@@ -477,13 +509,19 @@ export default function PromoPosterGenerator({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 maxLength={50}
-                className="w-full text-xs font-medium border border-gray-200 rounded-xl px-3.5 py-2 text-gray-800 focus:outline-none focus:border-[#1B6B3A] transition-colors bg-gray-50/50"
+                className={`w-full text-xs font-medium border rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#1B6B3A] transition-colors ${
+                  isDarkMode 
+                    ? "border-gray-800 bg-gray-900/30 text-white focus:bg-gray-900/50" 
+                    : "border-gray-200 bg-gray-50/50 text-gray-800 focus:bg-white"
+                }`}
                 placeholder="cth: Tas Selempang Rotan Bulat"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
+              <label className={`text-[10px] font-bold uppercase tracking-wider block ${
+                isDarkMode ? "text-gray-500" : "text-gray-400"
+              }`}>
                 Bahan / Material Produk
               </label>
               <input
@@ -491,13 +529,19 @@ export default function PromoPosterGenerator({
                 value={materialText}
                 onChange={(e) => setMaterialText(e.target.value)}
                 maxLength={35}
-                className="w-full text-xs font-medium border border-gray-200 rounded-xl px-3.5 py-2 text-gray-800 focus:outline-none focus:border-[#1B6B3A] transition-colors bg-gray-50/50"
+                className={`w-full text-xs font-medium border rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#1B6B3A] transition-colors ${
+                  isDarkMode 
+                    ? "border-gray-800 bg-gray-900/30 text-white focus:bg-gray-900/50" 
+                    : "border-gray-200 bg-gray-50/50 text-gray-800 focus:bg-white"
+                }`}
                 placeholder="cth: Serat Rotan Alami Premium"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
+              <label className={`text-[10px] font-bold uppercase tracking-wider block ${
+                isDarkMode ? "text-gray-500" : "text-gray-400"
+              }`}>
                 Teks Harga Terpajang
               </label>
               <input
@@ -505,13 +549,19 @@ export default function PromoPosterGenerator({
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
                 maxLength={30}
-                className="w-full text-xs font-semibold border border-gray-200 rounded-xl px-3.5 py-2 text-gray-800 focus:outline-none focus:border-[#1B6B3A] transition-colors bg-gray-50/50 font-mono"
+                className={`w-full text-xs font-semibold border rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#1B6B3A] transition-colors font-mono ${
+                  isDarkMode 
+                    ? "border-gray-800 bg-gray-900/30 text-white focus:bg-gray-900/50" 
+                    : "border-gray-200 bg-gray-50/50 text-gray-800 focus:bg-white"
+                }`}
                 placeholder="cth: Rp 250.000 - Rp 450.000"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
+              <label className={`text-[10px] font-bold uppercase tracking-wider block ${
+                isDarkMode ? "text-gray-500" : "text-gray-400"
+              }`}>
                 Label Badge (Eksklusivitas)
               </label>
               <input
@@ -519,13 +569,19 @@ export default function PromoPosterGenerator({
                 value={badge}
                 onChange={(e) => setBadge(e.target.value)}
                 maxLength={32}
-                className="w-full text-xs font-medium border border-gray-200 rounded-xl px-3.5 py-2 text-gray-800 focus:outline-none focus:border-[#1B6B3A] transition-colors bg-gray-50/50"
+                className={`w-full text-xs font-medium border rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#1B6B3A] transition-colors ${
+                  isDarkMode 
+                    ? "border-gray-800 bg-gray-900/30 text-white focus:bg-gray-900/50" 
+                    : "border-gray-200 bg-gray-50/50 text-gray-800 focus:bg-white"
+                }`}
                 placeholder="cth: 100% Karya Artisan Lokal"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
+              <label className={`text-[10px] font-bold uppercase tracking-wider block ${
+                isDarkMode ? "text-gray-500" : "text-gray-400"
+              }`}>
                 Kontak Penjualan / Toko Anda
               </label>
               <input
@@ -533,7 +589,11 @@ export default function PromoPosterGenerator({
                 value={handle}
                 onChange={(e) => setHandle(e.target.value)}
                 maxLength={30}
-                className="w-full text-xs font-medium border border-gray-200 rounded-xl px-3.5 py-2 text-gray-800 focus:outline-none focus:border-[#1B6B3A] transition-colors bg-gray-50/50"
+                className={`w-full text-xs font-medium border rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#1B6B3A] transition-colors ${
+                  isDarkMode 
+                    ? "border-gray-800 bg-gray-900/30 text-white focus:bg-gray-900/50" 
+                    : "border-gray-200 bg-gray-50/50 text-gray-800 focus:bg-white"
+                }`}
                 placeholder="cth: @GaleriRotanCirebon"
               />
             </div>
